@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Brick Breaker",
+  "description": "Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels. Free to play in your browser on any device.",
+  "about": "Brick Breaker is a fast, colorful take on the classic paddle-and-ball game. Keep the ball in play with your paddle and aim it at the wall of bricks above: hit the ball with the edge of the paddle for sharp angles, or with the center to send it straight up.\n\nTen hand-designed levels mix normal bricks, steel bricks that need three hits and solid blocks that never break, so every stage asks for a slightly different strategy. Broken bricks sometimes drop power-ups: a wider paddle, extra balls, a slow-motion ball or an extra life. Chain several bricks without touching the paddle to raise the combo multiplier.\n\nAfter the tenth level the layouts come back faster, so there is always a new high score to chase.",
+  "howToPlay": "Move the paddle to bounce the ball and break all the breakable bricks to clear the level. Where the ball hits the paddle decides its angle. You lose a life when every ball falls below the paddle, and the game ends when you run out of lives.",
+  "controls": [
+    {
+      "input": "Mouse / Touch",
+      "action": "Move the paddle"
+    },
+    {
+      "input": "← → / A D",
+      "action": "Move the paddle"
+    },
+    {
+      "input": "Click / Tap / Space",
+      "action": "Launch the ball"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Use the edges of the paddle to steer the ball into gaps between bricks.",
+    "Getting the ball above the bricks lets it break many in a row for a big combo.",
+    "Catch the multi-ball power-up when the field is crowded to clear it quickly.",
+    "Steel bricks change color as they crack, so you can see how many hits they still need."
+  ],
+  "faq": [
+    {
+      "question": "Is Brick Breaker free to play?",
+      "answer": "Yes. Brick Breaker is free and runs in your browser, with no download or account needed."
+    },
+    {
+      "question": "Can I play on a phone or tablet?",
+      "answer": "Yes. Drag your finger anywhere on the screen to move the paddle and tap to launch the ball. It plays best in portrait, but landscape works too."
+    },
+    {
+      "question": "What do the power-ups do?",
+      "answer": "WIDE makes the paddle bigger, MULTI splits the ball into several, SLOW slows the balls down for a few seconds and +1 gives you an extra life."
+    }
+  ],
+  "category": "Arcade",
+  "tags": [
+    "brick breaker",
+    "bricks",
+    "paddle",
+    "arcade",
+    "classic"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "added": "2026-11-26",
+  "draft": false
+}
