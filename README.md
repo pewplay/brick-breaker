@@ -1,2 +1,26 @@
-# brick-breaker
-Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels. Free to play in your browser on any device.
+# Brick Breaker
+
+▶ **[Play Brick Breaker on PewPlay](https://www.pewplay.com/brick-breaker/)** — free, in your browser, no download.
+
+Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels, or Endless generated walls. Free in your browser.
+
+## How to play
+
+Move the paddle to bounce the ball and break all the breakable bricks to clear the level. Where the ball hits the paddle decides its angle. You lose a life when every ball falls below the paddle, and the game ends when you run out of lives.
+
+| Input | Action |
+|---|---|
+| Mouse | Move the paddle |
+| Touch drag | Move the paddle (relative, your finger stays clear) |
+| ← → / A D | Move the paddle, aim the launch |
+| Click / Tap / Space | Launch the ball |
+| Esc / P | Pause |
+
+## Run it locally
+
+No build step: open `index.html` in a browser, or serve the folder with any static server.
+
+## License
+
+Made by [PewPlay](https://www.pewplay.com). Code under [MIT](LICENSE), artwork, sounds and texts under [CC BY 4.0](LICENSE-ASSETS).
+You can reuse it, also commercially, as long as you credit PewPlay: see [CREDITS.md](CREDITS.md).
