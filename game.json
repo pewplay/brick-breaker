@@ -1,17 +1,21 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Brick Breaker",
-  "description": "Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels. Free to play in your browser on any device.",
-  "about": "Brick Breaker is a fast, colorful take on the classic paddle-and-ball game. Keep the ball in play with your paddle and aim it at the wall of bricks above: hit the ball with the edge of the paddle for sharp angles, or with the center to send it straight up.\n\nTen hand-designed levels mix normal bricks, steel bricks that need three hits and solid blocks that never break, so every stage asks for a slightly different strategy. Broken bricks sometimes drop power-ups: a wider paddle, extra balls, a slow-motion ball or an extra life. Chain several bricks without touching the paddle to raise the combo multiplier.\n\nAfter the tenth level the layouts come back faster, so there is always a new high score to chase.",
+  "description": "Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels. Three modes, free in your browser.",
+  "about": "Brick Breaker is a fast, colorful take on the classic paddle-and-ball game. Keep the ball in play with your paddle and aim it at the wall of bricks above: hit the ball with the edge of the paddle for sharp angles, or with the center to send it straight up. Before each launch a dashed guide shows the angle, and the arrow keys steer it.\n\nTen hand-designed levels mix normal bricks, steel bricks that need three hits and solid blocks that never break, so every stage asks for a slightly different strategy. Every brick colour also carries its own glyph, steel shows how many hits it still needs, and solid blocks are marked with an X. Broken bricks sometimes drop power-ups: a wider paddle, extra balls, a slow-motion ball or an extra life. Chain several bricks without touching the paddle to raise the combo multiplier.\n\nPlay Gentle with five lives, a wider paddle and a guard line that saves you once per level, Classic at the original speed, or Turbo for a faster ball and score and a half again. After the tenth level the layouts come back faster, so there is always a new high score to chase. Your run is saved, so you can continue where you left off.",
   "howToPlay": "Move the paddle to bounce the ball and break all the breakable bricks to clear the level. Where the ball hits the paddle decides its angle. You lose a life when every ball falls below the paddle, and the game ends when you run out of lives.",
   "controls": [
     {
-      "input": "Mouse / Touch",
+      "input": "Mouse",
       "action": "Move the paddle"
     },
     {
+      "input": "Touch drag",
+      "action": "Move the paddle (relative, your finger stays clear)"
+    },
+    {
       "input": "← → / A D",
-      "action": "Move the paddle"
+      "action": "Move the paddle, aim the launch"
     },
     {
       "input": "Click / Tap / Space",
@@ -26,7 +30,8 @@
     "Use the edges of the paddle to steer the ball into gaps between bricks.",
     "Getting the ball above the bricks lets it break many in a row for a big combo.",
     "Catch the multi-ball power-up when the field is crowded to clear it quickly.",
-    "Steel bricks change color as they crack, so you can see how many hits they still need."
+    "Steel bricks show pips for the hits they still need; blocks marked X never break.",
+    "In Gentle mode the dashed guard line saves every falling ball once per level."
   ],
   "faq": [
     {
@@ -35,11 +40,15 @@
     },
     {
       "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. Drag your finger anywhere on the screen to move the paddle and tap to launch the ball. It plays best in portrait, but landscape works too."
+      "answer": "Yes. Drag your finger anywhere on the field to move the paddle — it follows your movement, so your finger never covers it — and tap to launch the ball. It plays best in portrait, but landscape works too."
     },
     {
       "question": "What do the power-ups do?",
       "answer": "WIDE makes the paddle bigger, MULTI splits the ball into several, SLOW slows the balls down for a few seconds and +1 gives you an extra life."
+    },
+    {
+      "question": "What are the three modes?",
+      "answer": "Gentle gives five lives, a wider paddle, a slower ball and a guard line. Classic is the original three lives and speed. Turbo is faster and scores half as much again."
     }
   ],
   "category": "Arcade",
