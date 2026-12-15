@@ -61,3 +61,13 @@ body {
   #message { min-height: 0; font-size: 13px; }
   #hint-line { display: none; }
 }
+
+/* quattro schede modalità (con Endless ∞): una riga su schermi larghi */
+@media (min-width: 561px) {
+  .pp-modes { grid-template-columns: repeat(4, 1fr); }
+}
+/* quattro schede su telefono: 2x2, nessuna a tutta larghezza (niente scorrimento a 320x568) */
+@media (max-width: 560px) {
+  .pp-modes > .pp-mode:first-child,
+  .pp-modes > .pp-mode:last-child:nth-child(even) { grid-column: auto; }
+}

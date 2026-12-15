@@ -1,7 +1,8 @@
 // ================================================================
 //  BRICK BREAKER — PewPlay original
 //  Bounce the ball off the paddle, smash every breakable brick,
-//  catch the power-ups. Ten hand-designed levels, then faster.
+//  catch the power-ups. Ten hand-designed levels, then faster;
+//  Endless mode generates a fresh wall forever.
 //  Graphics and sounds are drawn/played from code. No network.
 // ================================================================
 (function () {
@@ -92,7 +93,8 @@
   var MODES = {
     gentle:  { label: 'Gentle',  lives: 5, speed: 0.82, paddle: 106, guard: true,  mult: 1 },
     classic: { label: 'Classic', lives: 3, speed: 1,    paddle: 86,  guard: false, mult: 1 },
-    turbo:   { label: 'Turbo',   lives: 3, speed: 1.18, paddle: 86,  guard: false, mult: 1.5 }
+    turbo:   { label: 'Turbo',   lives: 3, speed: 1.18, paddle: 86,  guard: false, mult: 1.5 },
+    endless: { label: 'Endless ∞', lives: 3, speed: 1,  paddle: 86,  guard: false, mult: 1 }
   };
   var mode = MODES[store.get('mode', 'classic')] ? store.get('mode', 'classic') : 'classic';
 
@@ -104,7 +106,7 @@
   }
   function saveBest(m, score) {
     if (score > best(m)) store.set('best-' + m, score);
-    if (score > store.get('best', 0)) store.set('best', score);
+    if (m !== 'endless' && score > store.get('best', 0)) store.set('best', score);
   }
 
   // ---- state ----
@@ -117,8 +119,34 @@
   var keys = {};
   var time = 0;
 
+  // Endless walls: generated fresh forever, mirrored left/right.
+  // Rows, density, steel and solid blocks grow with the wall number.
+  function genWall(n) {
+    var rows = Math.min(6 + Math.floor(n / 2), 9);
+    var fill = Math.min(0.55 + n * 0.03, 0.88);
+    var steel = Math.min(0.03 + n * 0.012, 0.16);
+    var solid = n < 2 ? 0 : Math.min(0.02 + n * 0.006, 0.07);
+    var map = [], breakable = 0;
+    for (var r = 0; r < rows; r++) {
+      var half = [];
+      for (var c = 0; c < COLS / 2; c++) {
+        var ch = '.';
+        if (Math.random() < fill) {
+          var t = Math.random();
+          if (t < solid) ch = 'X';
+          else if (t < solid + steel) ch = 'S';
+          else ch = String(1 + Math.floor(Math.random() * COLORS.length));
+        }
+        half.push(ch);
+        if (ch !== '.' && ch !== 'X') breakable += 2;
+      }
+      map.push(half.join('') + half.slice().reverse().join(''));
+    }
+    if (breakable < 24) return genWall(n); // never a near-empty wall
+    return map;
+  }
   function buildLevel(n) {
-    var map = LEVELS[n % LEVELS.length];
+    var map = mode === 'endless' ? genWall(n) : LEVELS[n % LEVELS.length];
     bricks = [];
     map.forEach(function (row, r) {
       row.split('').forEach(function (ch, c) {
@@ -131,7 +159,7 @@
       });
     });
   }
-  function baseSpeed() { return (330 + Math.min(level, 12) * 16) * MODES[mode].speed; }
+  function baseSpeed() { return (330 + Math.min(level, mode === 'endless' ? 14 : 12) * (mode === 'endless' ? 14 : 16)) * MODES[mode].speed; }
   function resetBall() {
     launched = false; aim = -0.35;
     balls = [{ x: paddle.x, y: PADDLE_Y - BALL_R - 1, vx: 0, vy: 0 }];
@@ -144,7 +172,7 @@
     sfx.launch(); setMessage('');
   }
   function saveRun() {
-    if (playing && !over) store.set('run', { mode: mode, level: level, score: score, lives: lives });
+    if (playing && !over && mode !== 'endless') store.set('run', { mode: mode, level: level, score: score, lives: lives });
   }
   function startRun(m, resume) {
     mode = m; store.set('mode', m);
@@ -165,12 +193,12 @@
     var bonus = Math.round(250 * MODES[mode].mult);
     score += bonus;
     sfx.win();
-    floats.push({ x: FW / 2, y: FH / 2, text: 'LEVEL CLEAR +' + bonus, color: '#ffc145', size: 26, t: 1.4 });
+    floats.push({ x: FW / 2, y: FH / 2, text: (mode === 'endless' ? 'WALL CLEAR +' : 'LEVEL CLEAR +') + bonus, color: '#ffc145', size: 26, t: 1.4 });
     buildLevel(level); drops = []; paddle.wideT = 0; paddle.w = MODES[mode].paddle; slowT = 0;
     guardLeft = MODES[mode].guard;
     resetBall(); banner = 1.6;
     saveRun(); updateHud();
-    setMessage('Level ' + (level + 1) + ' — tap or press Space to launch');
+    setMessage((mode === 'endless' ? 'Wall ' : 'Level ') + (level + 1) + ' — tap or press Space to launch');
   }
   function loseLife() {
     lives--;
@@ -180,10 +208,10 @@
       over = true; playing = false;
       var prev = best(mode), rec = score > prev && score > 0;
       saveBest(mode, score);
-      store.del('run');
+      if (mode !== 'endless') store.del('run'); // endless never touches the campaign Continue
       sfx.over();
       showPanel(rec ? 'New record!' : 'Game over', 'Brick Breaker',
-        'Score: ' + score + ' · Level ' + (level + 1) + ' · ' + MODES[mode].label + '\nBest: ' + Math.max(prev, score),
+        'Score: ' + score + ' · ' + (mode === 'endless' ? 'Wall ' : 'Level ') + (level + 1) + ' · ' + MODES[mode].label + '\nBest: ' + Math.max(prev, score),
         'Play again', function () { startRun(mode, false); });
       updateHud();
       return;
@@ -464,7 +492,7 @@
       ctx.globalAlpha = Math.min(1, banner);
       ctx.font = '900 40px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = light ? '#241b4d' : '#ffffff';
-      ctx.fillText('LEVEL ' + (level + 1), FW / 2, FH * 0.58);
+      ctx.fillText((mode === 'endless' ? 'WALL ' : 'LEVEL ') + (level + 1), FW / 2, FH * 0.58);
       ctx.globalAlpha = 1;
     }
   }
@@ -500,7 +528,7 @@
   function setMessage(t) { $('message').textContent = t; }
   function updateHud() {
     $('hud-score').textContent = '★ ' + score;
-    $('hud-level').textContent = 'Level ' + (level + 1) + ' · ' + MODES[mode].label;
+    $('hud-level').textContent = mode === 'endless' ? 'Endless ∞ · Wall ' + (level + 1) : 'Level ' + (level + 1) + ' · ' + MODES[mode].label;
     var hearts = '';
     for (var i = 0; i < lives; i++) hearts += '♥';
     $('hud-lives').textContent = hearts || '—';
@@ -527,7 +555,7 @@
       $('btn-continue').textContent = 'Continue · ' + MODES[run.mode].label + ' · Level ' + (run.level + 1) + ' · ★ ' + run.score;
     } else $('continue-row').classList.add('hidden');
     var parts = [];
-    ['gentle', 'classic', 'turbo'].forEach(function (m) {
+    ['gentle', 'classic', 'turbo', 'endless'].forEach(function (m) {
       if (best(m) > 0) parts.push(MODES[m].label + ' best ' + best(m));
     });
     $('record').textContent = parts.join(' · ');
@@ -546,7 +574,7 @@
     if (!playing || paused || over) return;
     paused = true;
     showPanel('Paused', 'Brick Breaker',
-      'Score: ' + score + ' · Level ' + (level + 1) + ' · ' + lives + (lives === 1 ? ' life' : ' lives'),
+      'Score: ' + score + ' · ' + (mode === 'endless' ? 'Wall ' : 'Level ') + (level + 1) + ' · ' + lives + (lives === 1 ? ' life' : ' lives'),
       'Resume', function () { paused = false; $('overlay').classList.add('hidden'); });
   }
   $('ov-primary').addEventListener('click', function () { if (panelAction) panelAction(); });
@@ -555,6 +583,7 @@
   $('btn-gentle').addEventListener('click', function () { startRun('gentle', false); });
   $('btn-classic').addEventListener('click', function () { startRun('classic', false); });
   $('btn-turbo').addEventListener('click', function () { startRun('turbo', false); });
+  $('btn-endless').addEventListener('click', function () { startRun('endless', false); });
   $('btn-continue').addEventListener('click', function () {
     var run = store.get('run', null);
     if (run && MODES[run.mode]) startRun(run.mode, true);

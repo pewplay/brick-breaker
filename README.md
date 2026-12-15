@@ -2,7 +2,7 @@
 
 ▶ **[Play Brick Breaker on PewPlay](https://www.pewplay.com/brick-breaker/)** — free, in your browser, no download.
 
-Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels. Three modes, free in your browser.
+Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels, or Endless generated walls. Free in your browser.
 
 ## How to play
 
