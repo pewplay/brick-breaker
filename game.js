@@ -3,6 +3,8 @@
 //  Bounce the ball off the paddle, smash every breakable brick,
 //  catch the power-ups. Ten hand-designed levels, then faster;
 //  Endless mode generates a fresh wall forever.
+//  Zero-bar HUD: mode top-left, big scoreboard top-centre, red
+//  fullscreen + pause/sound top-right (also in the menu).
 //  Graphics and sounds are drawn/played from code. No network.
 // ================================================================
 (function () {
@@ -378,7 +380,7 @@
     ctx.setTransform(s, 0, 0, s, 0, 0);
     if (shake > 0) { ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= 0.88; if (shake < 0.4) shake = 0; }
     var g = ctx.createLinearGradient(0, 0, 0, FH);
-    if (light) { g.addColorStop(0, '#e9e4fb'); g.addColorStop(1, '#cfc6f2'); }
+    if (light) { g.addColorStop(0, '#e2d9fa'); g.addColorStop(1, '#b7a6ec'); }
     else { g.addColorStop(0, '#1d1545'); g.addColorStop(1, '#0a0818'); }
     ctx.fillStyle = g; ctx.fillRect(-14, -14, FW + 28, FH + 28);
     // drifting stars / specks
@@ -391,6 +393,24 @@
     ctx.lineWidth = 1;
     for (var gx = 0; gx <= FW; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, FH); ctx.stroke(); }
     for (var gy = 0; gy <= FH; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(FW, gy); ctx.stroke(); }
+    // side pillars with brick studs + a warm floor line: the arena is a room
+    [0, FW - 14].forEach(function (px) {
+      ctx.fillStyle = light ? 'rgba(76,63,133,.16)' : 'rgba(139,123,255,.16)';
+      ctx.fillRect(px, 0, 14, FH);
+      for (var py = 12; py < FH - 10; py += 34) {
+        ctx.fillStyle = COLORS[Math.floor(py / 34) % COLORS.length];
+        ctx.globalAlpha = 0.55;
+        rr(px + 3, py, 8, 16, 3); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+    ctx.fillStyle = 'rgba(255,122,69,.5)';
+    ctx.fillRect(14, FH - 5, FW - 28, 3);
+    // soft glow behind the brick wall
+    var wg = ctx.createRadialGradient(FW / 2, 150, 30, FW / 2, 150, 300);
+    wg.addColorStop(0, light ? 'rgba(255,193,69,.20)' : 'rgba(255,193,69,.13)');
+    wg.addColorStop(1, 'rgba(255,193,69,0)');
+    ctx.fillStyle = wg; ctx.fillRect(0, 0, FW, 420);
 
     // bricks
     bricks.forEach(function (b) {
@@ -460,6 +480,9 @@
     ctx.restore();
     ctx.fillStyle = 'rgba(255,255,255,.5)';
     ctx.fillRect(paddle.x - 1.5, PADDLE_Y + 3, 3, 8);
+    ctx.fillStyle = '#fff6e8';
+    ctx.beginPath(); ctx.arc(paddle.x - paddle.w / 2 + 7, PADDLE_Y + 7, 3, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(paddle.x + paddle.w / 2 - 7, PADDLE_Y + 7, 3, 0, 7); ctx.fill();
     // trail and balls
     trail.forEach(function (t) {
       ctx.globalAlpha = Math.max(0, t.t * 1.5);
@@ -470,7 +493,8 @@
     balls.forEach(function (b) {
       ctx.save(); ctx.shadowColor = '#ffffff'; ctx.shadowBlur = reduced ? 0 : 13;
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(b.x, b.y, BALL_R, 0, 7); ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.arc(b.x, b.y, BALL_R, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#e85d24'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
       ctx.fillStyle = '#ff7a45';
       ctx.beginPath(); ctx.arc(b.x - 2, b.y - 2, 2.2, 0, 7); ctx.fill();
     });
@@ -527,25 +551,31 @@
   // ---- UI ----
   function setMessage(t) { $('message').textContent = t; }
   function updateHud() {
-    $('hud-score').textContent = '★ ' + score;
-    $('hud-level').textContent = mode === 'endless' ? 'Endless ∞ · Wall ' + (level + 1) : 'Level ' + (level + 1) + ' · ' + MODES[mode].label;
+    $('sb-score').textContent = score;
+    $('sb-best').textContent = 'BEST ' + Math.max(best(mode), score);
+    $('sb-combo').textContent = combo > 2 ? 'COMBO \u00d7' + Math.min(combo, 8) : 'COMBO \u2014';
     var hearts = '';
-    for (var i = 0; i < lives; i++) hearts += '♥';
-    $('hud-lives').textContent = hearts || '—';
-    var c = $('hud-combo');
-    if (combo > 2) { c.textContent = 'Combo ×' + Math.min(combo, 8); c.classList.remove('hidden'); }
-    else c.classList.add('hidden');
+    for (var i = 0; i < lives; i++) hearts += '\u2665';
+    $('sb-lives').textContent = hearts || '\u2014';
+    $('hud-mode-name').textContent = mode === 'turbo' ? 'Turbo \u00d71.5' : MODES[mode].label;
+    $('hud-mode-sub').textContent = mode === 'endless'
+      ? 'Wall ' + (level + 1) + ' \u00b7 generated forever'
+      : 'Level ' + (level + 1) + ' of 10' + (MODES[mode].guard ? ' \u00b7 guard ' + (guardLeft ? 'ready' : 'used') : '');
   }
   function showGame() {
     $('start').classList.add('hidden');
     $('overlay').classList.add('hidden');
-    $('hud').classList.remove('hidden');
+    $('hud-mode').classList.remove('hidden');
+    $('scoreboard').classList.remove('hidden');
+    $('hint-line').classList.remove('hidden');
     $('stage').classList.remove('hidden');
     resize();
   }
   function showStart() {
     playing = false; paused = false;
-    $('hud').classList.add('hidden');
+    $('hud-mode').classList.add('hidden');
+    $('scoreboard').classList.add('hidden');
+    $('hint-line').classList.add('hidden');
     $('stage').classList.add('hidden');
     $('overlay').classList.add('hidden');
     $('start').classList.remove('hidden');
@@ -598,6 +628,37 @@
   });
   refreshSound();
 
+  // ---- fullscreen: red button inside the game, also in the menu ----
+  // Safari iPhone has no element fullscreen: the button stays hidden.
+  // If the request is refused (iframe without allowfullscreen) it hides.
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  // keep Space for launching, never for re-pressing a focused button
+  ['btn-pause', 'btn-sound', 'btn-gentle', 'btn-classic', 'btn-turbo', 'btn-endless', 'btn-continue', 'ov-primary', 'ov-secondary'].forEach(function (id) {
+    $(id).addEventListener('click', function () { this.blur(); });
+  });
+
   // ---- input: mouse absolute, touch relative (finger never covers the
   //      paddle), keyboard velocity; a short tap launches ----
   var drag = null;
@@ -607,7 +668,7 @@
   }
   canvas.addEventListener('pointerdown', function (e) {
     if (!playing || paused || over) return;
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
     drag = { id: e.pointerId, type: e.pointerType, x: e.clientX, t: performance.now(), moved: 0 };
     if (e.pointerType === 'mouse') paddle.x = clamp(fieldX(e.clientX), paddle.w / 2, FW - paddle.w / 2);
     e.preventDefault();
@@ -639,6 +700,7 @@
     if (e.repeat) return;
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') launch();
     if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause
       if (paused) { paused = false; $('overlay').classList.add('hidden'); }
       else pauseGame();
     }

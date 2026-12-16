@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#1d1545">
   <title>Brick Breaker</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -30,26 +30,40 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-score" class="chip turn"></span>
-      <span id="hud-level" class="chip"></span>
-      <span id="hud-lives" class="chip"></span>
-      <span id="hud-combo" class="chip hidden"></span>
-      <div class="topbar">
-        <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-        </button>
-        <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
     <section id="stage" class="hidden" aria-label="Brick Breaker">
       <canvas id="game" role="img" aria-label="Brick wall above a paddle. Move with the mouse, by dragging a finger, or with the arrow keys; tap or press Space to launch the ball."></canvas>
       <p id="message" aria-live="polite"></p>
-      <p id="hint-line">Mouse or finger to move · tap / Space to launch · ← → aim the launch · Esc pause</p>
     </section>
+    <p id="hint-line" class="hidden">Mouse or finger to move · tap / Space to launch · ← → aim the launch · Esc pause · red button fullscreen</p>
+
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Classic</div>
+      <div class="mode-sub" id="hud-mode-sub">Level 1 of 10</div>
+    </div>
+
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-side left">
+        <div class="sb-name">Score</div>
+        <div class="sb-score" id="sb-score">0</div>
+      </div>
+      <div class="sb-mid"><span id="sb-best">BEST 0</span><span class="sb-combo" id="sb-combo">COMBO —</span></div>
+      <div class="sb-side right">
+        <div class="sb-name">Lives</div>
+        <div class="sb-lives" id="sb-lives">♥♥♥</div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
 
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
@@ -57,30 +71,30 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wall"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Brick Breaker</h1>
-            <p class="pp-start-lead">Bounce the ball off your paddle, smash every breakable brick and catch the falling power-ups. Ten hand-designed levels, then they return faster — or Endless ∞ walls generated forever.</p>
+            <p class="pp-start-lead">Bounce the ball off your paddle, smash every breakable brick and catch the falling power-ups. Ten hand-designed levels, then they return faster — or Endless ∞ walls generated forever. Drag to move, tap to launch; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">
-          <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#8b7bff"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#e46bff"/></g><circle cx="84" cy="56" r="6" fill="#fff"/><rect x="48" y="72" width="64" height="9" rx="4.5" fill="#ff7a45"/><path d="M14 86h132" stroke="#7bd66b" stroke-width="3" stroke-dasharray="7 6"/><rect x="8" y="8" width="56" height="16" rx="8" fill="#161622"/><text x="36" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">GENTLE</text></svg>
+          <article class="pp-mode mode-gentle">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#8b7bff"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#e46bff"/></g><circle cx="84" cy="56" r="6" fill="#fff"/><rect x="48" y="72" width="64" height="9" rx="4.5" fill="#ff7a45"/><path d="M14 86h132" stroke="#7bd66b" stroke-width="3" stroke-dasharray="7 6"/></svg>
             <h2 class="pp-mode-title">Gentle</h2>
             <p class="pp-mode-text">Five lives, a wider paddle, a slower ball and a guard line that saves you once per level.</p>
             <button id="btn-gentle" class="pp-btn primary" type="button">Play</button>
           </article>
-          <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="20" y="29" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="116" y="29" width="26" height="11" rx="3" fill="#e46bff"/></g><circle cx="66" cy="54" r="6" fill="#fff"/><rect x="58" y="72" width="44" height="9" rx="4.5" fill="#ff7a45"/><rect x="8" y="8" width="58" height="16" rx="8" fill="#161622"/><text x="37" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CLASSIC</text></svg>
+          <article class="pp-mode mode-classic">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="20" y="29" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="116" y="29" width="26" height="11" rx="3" fill="#e46bff"/></g><circle cx="66" cy="54" r="6" fill="#fff"/><rect x="58" y="72" width="44" height="9" rx="4.5" fill="#ff7a45"/></svg>
             <h2 class="pp-mode-title">Classic</h2>
             <p class="pp-mode-text">Three lives and the original speed. Chain bricks without touching the paddle to raise the combo.</p>
             <button id="btn-classic" class="pp-btn primary" type="button">Play</button>
           </article>
-          <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#4b4f6b"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="68" y="29" width="26" height="11" rx="3" fill="#e46bff"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#7bd66b"/></g><circle cx="96" cy="52" r="6" fill="#fff"/><circle cx="52" cy="60" r="6" fill="#fff"/><rect x="58" y="72" width="44" height="9" rx="4.5" fill="#ff7a45"/><rect x="8" y="8" width="44" height="16" rx="8" fill="#161622"/><text x="30" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">×1.5</text></svg>
+          <article class="pp-mode mode-turbo">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#ff4d6d"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#4b4f6b"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#ffc145"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="68" y="29" width="26" height="11" rx="3" fill="#e46bff"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#7bd66b"/></g><circle cx="96" cy="52" r="6" fill="#fff"/><circle cx="52" cy="60" r="6" fill="#fff"/><rect x="58" y="72" width="44" height="9" rx="4.5" fill="#ff7a45"/></svg>
             <h2 class="pp-mode-title">Turbo ×1.5</h2>
             <p class="pp-mode-text">A faster ball from the first launch, score and a half again.</p>
             <button id="btn-turbo" class="pp-btn primary" type="button">Play</button>
           </article>
-          <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#e46bff"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#e46bff"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#ffc145"/><rect x="68" y="29" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#ffc145"/><rect x="52" y="46" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="84" y="46" width="26" height="11" rx="3" fill="#7bd66b"/></g><circle cx="80" cy="68" r="6" fill="#fff"/><rect x="58" y="78" width="44" height="9" rx="4.5" fill="#ff7a45"/><rect x="8" y="8" width="62" height="16" rx="8" fill="#161622"/><text x="39" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">ENDLESS ∞</text></svg>
+          <article class="pp-mode mode-endless">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#1d1545"/><g><rect x="20" y="12" width="26" height="11" rx="3" fill="#e46bff"/><rect x="52" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="84" y="12" width="26" height="11" rx="3" fill="#38c6f4"/><rect x="116" y="12" width="26" height="11" rx="3" fill="#e46bff"/><rect x="36" y="29" width="26" height="11" rx="3" fill="#ffc145"/><rect x="68" y="29" width="26" height="11" rx="3" fill="#9aa3c7"/><rect x="100" y="29" width="26" height="11" rx="3" fill="#ffc145"/><rect x="52" y="46" width="26" height="11" rx="3" fill="#7bd66b"/><rect x="84" y="46" width="26" height="11" rx="3" fill="#7bd66b"/></g><circle cx="80" cy="68" r="6" fill="#fff"/><rect x="58" y="78" width="44" height="9" rx="4.5" fill="#ff7a45"/></svg>
             <h2 class="pp-mode-title">Endless ∞</h2>
             <p class="pp-mode-text">A fresh generated wall every time, denser and faster the further you go. How far can you get?</p>
             <button id="btn-endless" class="pp-btn primary" type="button">Play</button>
