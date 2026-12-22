@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Brick Breaker",
-  "description": "Bounce the ball off your paddle, smash colorful bricks and grab power-ups across ten levels, or Endless generated walls. Free in your browser.",
-  "about": "Brick Breaker is a fast, colorful take on the classic paddle-and-ball game. Keep the ball in play with your paddle and aim it at the wall of bricks above: hit the ball with the edge of the paddle for sharp angles, or with the center to send it straight up. Before each launch a dashed guide shows the angle, and the arrow keys steer it.\n\nTen hand-designed levels mix normal bricks, steel bricks that need three hits and solid blocks that never break, so every stage asks for a slightly different strategy. Every brick colour also carries its own glyph, steel shows how many hits it still needs, and solid blocks are marked with an X. Broken bricks sometimes drop power-ups: a wider paddle, extra balls, a slow-motion ball or an extra life. Chain several bricks without touching the paddle to raise the combo multiplier.\n\nThe score, best, combo and lives sit in a big scoreboard at the top, with the mode and level on the left and pause, sound and a red fullscreen button on the right — fullscreen works from the menu too, and Esc leaves fullscreen without pausing.\n\nPlay Gentle with five lives, a wider paddle and a guard line that saves you once per level, Classic at the original speed, or Turbo for a faster ball and score and a half again. After the tenth level the layouts come back faster, so there is always a new high score to chase. Your run is saved, so you can continue where you left off.\n\nFinished the ten levels, or just want more? Endless mode generates a fresh mirrored wall every time, with more rows, denser bricks, more steel and solid blocks and a faster ball the further you go. It never runs out: chase your best Endless score wall after wall.",
-  "howToPlay": "Move the paddle to bounce the ball and break all the breakable bricks to clear the level. Where the ball hits the paddle decides its angle. You lose a life when every ball falls below the paddle, and the game ends when you run out of lives.",
+  "seoTitle": "Brick Breaker: Free Classic Arcade Game Online",
+  "description": "Brick Breaker is free in your browser: bounce the ball, smash colorful bricks and grab power-ups across ten levels or endless generated walls.",
+  "about": "Brick Breaker is a fast, colorful take on the classic paddle-and-ball game. Keep the ball in play with your paddle and aim it at the wall of bricks above: hit the ball with the edge of the paddle for sharp angles, or with the center to send it straight up. Before each launch a dashed guide shows the angle, and the arrow keys steer it.\n\nTen hand-designed levels mix normal bricks, steel bricks that need three hits and solid blocks that never break, so every stage asks for a slightly different strategy. Every brick colour also carries its own glyph, steel shows how many hits it still needs, and solid blocks are marked with an X. Broken bricks sometimes drop power-ups: a wider paddle, extra balls, a slow-motion ball or an extra life. Chain several bricks without touching the paddle to raise the combo multiplier.\n\nThe score, best, combo and lives sit in a big scoreboard at the top, with the mode and level on the left and pause and sound on the right.\n\nPlay Gentle with five lives, a wider paddle and a guard line that saves you once per level, Classic at the original speed, or Turbo for a faster ball and score and a half again. After the tenth level the layouts come back faster, so there is always a new high score to chase. Your run is saved, so you can continue where you left off.\n\nFinished the ten levels, or just want more? Endless mode generates a fresh mirrored wall every time, with more rows, denser bricks, more steel and solid blocks and a faster ball the further you go. It never runs out: chase your best Endless score wall after wall.",
+  "howToPlay": "Your goal in Brick Breaker is to clear each level by breaking every breakable brick. Move the paddle with the mouse, a finger drag or the arrow keys, and launch the ball with a click, tap or Space. A dashed guide shows the launch angle. Where the ball hits the paddle decides its direction. Steel bricks need three hits and solid blocks never break.\n\nYou lose a life when every ball falls below the paddle, and the game ends when your lives run out. Chaining bricks without touching the paddle raises your combo multiplier, and some bricks drop power-ups. There are ten hand-designed levels, which then return faster. Choose Gentle, Classic, Turbo or Endless, which builds a new wall every time. Your run is saved so you can continue later.",
   "controls": [
     {
       "input": "Mouse",
@@ -40,12 +41,20 @@
   ],
   "faq": [
     {
+      "question": "How do you play Brick Breaker?",
+      "answer": "Keep the ball bouncing with your paddle and aim it at the bricks above. Hit with the paddle's edge for a sharp angle or its centre to send the ball straight up. Break all breakable bricks to advance."
+    },
+    {
+      "question": "How many levels does Brick Breaker have?",
+      "answer": "There are ten hand-designed levels. After the tenth, the layouts come back faster. Endless mode also creates fresh mirrored walls that grow denser and quicker the further you go."
+    },
+    {
       "question": "Is Brick Breaker free to play?",
       "answer": "Yes. Brick Breaker is free and runs in your browser, with no download or account needed."
     },
     {
       "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. Drag your finger anywhere on the arena to move the paddle — it follows your movement, so your finger never covers it — and tap to launch the ball. It plays best in portrait, but landscape works too, and the red button top-right switches to fullscreen."
+      "answer": "Yes. Drag your finger anywhere on the arena to move the paddle. It follows your movement, so your finger never covers it. Tap to launch the ball. It plays best in portrait, but landscape works too."
     },
     {
       "question": "What do the power-ups do?",
